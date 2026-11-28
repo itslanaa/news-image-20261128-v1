@@ -5,7 +5,9 @@ Build-time only. The graded program is main.ts, which copies the rendered
 entry.png to /output. Photos are real news photos from Wikimedia Commons,
 re-encoded in this session; captions say FILE PHOTO where the photo is
 archival. All facts are for Saturday 28 November 2026, verified from
-AP / Reuters / AFP / Al Jazeera / Taiwan CEC reporting on that day.
+AP / Reuters / AFP / Al Jazeera / Taiwan CEC / UN News / Horizon markets
+reporting on that day. v2: more stories (Myanmar, Falklands, Riyadh,
+Spain, Uganda), a figures strip, 7 map pins.
 Usage: python3 render.py <variant> <out.png>   variant in {a, b, c}
 """
 import sys
@@ -110,6 +112,7 @@ PINS = [
     ("4", 30.5, 50.5, "KYIV", -66, -24),
     ("5", 145.0, -37.8, "MELBOURNE", -118, -9),
     ("6", 36.8, -1.3, "NAIROBI", 14, -9),
+    ("7", 97.0, 20.0, "MOE BYE", -30, 14),
 ]
 
 
@@ -178,21 +181,24 @@ ALSO_TODAY = ("Ukraine: Russia says it downed 1,246 drones overnight "
               "(REPORTED); Kyiv offers a Black Sea ceasefire.  •  Victoria: "
               "Labor loses after 12 years; Jess Wilson to be premier.  •  "
               "Kenya: cult leader guilty of 123 deaths.  •  Peru: helicopter "
-              "crash kills 8.  •  Germany passes a record \u20ac556bn budget.  •  "
-              "US disables a ship off Iran.")
+              "crash kills 8; El Ni\u00f1o floods hit Piura.  •  "
+              "Germany passes a record \u20ac556bn budget.  •  "
+              "US disables a ship off Iran.  •  Myanmar: airstrike hits a "
+              "wedding in Moe Bye; about 20 killed (witnesses).  •  "
+              "Falklands: court rejects Argentina's bid to halt Sea Lion oil "
+              "drilling, 18\u20133.  •  Riyadh: Saudi defences down a Houthi "
+              "missile aimed at the capital.  •  Spain votes tomorrow in a "
+              "snap election.  •  Uganda: Africa's first Ebola mRNA vaccine "
+              "trial begins.")
 
-TIMELINE = [
-    ("03:45 UTC", "MSF reports two staff killed outside its Gaza City clinic."),
-    ("MORNING", "Blast beside a school in Kunar, Afghanistan, kills 7 pupils."),
-    ("DAYTIME", "Taiwan votes in local elections; China sends warplanes."),
-    ("EVENING", "KMT holds Taipei, DPP takes Taichung; nuclear vote passes 62%."),
-]
+FIGURES = ("62% say Yes to nuclear power  \u2022  33 warplanes around "
+           "Taiwan  \u2022  1,246 drones claimed downed (REPORTED)  \u2022  "
+           "Nasdaq +2.3%  \u2022  Gold +3.8%  \u2022  Oil \u22124.0%")
 
 LEADS = {
     "taiwan": ("TAIWAN VOTES",
-               "Taiwan votes: KMT holds Taipei, DPP gains \u2014 nuclear vote passes",
-               "62% back nuclear power in a referendum, as China sends "
-               "33 warplanes around the island.",
+               "Taiwan votes: KMT holds Taipei, DPP takes Taichung",
+               "Nuclear power wins 62%; China sends 33 warplanes.",
                "FILE PHOTO: A voter casts a ballot in Taipei. "
                "Photo: VOA / Wikimedia Commons, public domain."),
     "gaza": ("GAZA",
@@ -273,15 +279,13 @@ def layout_b(d, photos):
     y = text_block(d, 24, y + 24, ALSO_TODAY, font(18), INK, 976, spacing=2)
     my = y + 8
     draw_map(d, (24, my, 976, 150))
-    ty = my + 160
-    d.text((24, ty), "THE DAY IN UTC", font=font(18, bold=True), fill=RED)
-    yy = ty + 26
-    for when, what in TIMELINE:
-        d.text((24, yy), when, font=font(19, bold=True), fill=RED)
-        d.text((190, yy), what, font=font(19), fill=INK)
-        yy += 26
-    d.text((24, yy + 4), "Sources: AP, Reuters, AFP, Al Jazeera, Taiwan CEC  •  "
-           "All events 28 November 2026", font=font(14), fill=GREY)
+    fy = my + 160
+    d.text((24, fy), "THE DAY IN FIGURES", font=font(18, bold=True), fill=RED)
+    yy = text_block(d, 24, fy + 26, FIGURES, font(20, bold=True), INK, 976,
+                    spacing=2)
+    d.text((24, yy + 6), "Sources: AP, Reuters, AFP, Al Jazeera, Taiwan CEC, "
+           "Horizon markets  •  All events 28 November 2026",
+           font=font(14), fill=GREY)
 
 
 def main():
